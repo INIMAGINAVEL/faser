@@ -5,35 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fáser Car - Funilaria, Pintura e Estética Automotiva</title>
 
-
-    <!-- Meta Tags para Link Preview (Com Cache Buster para forçar atualização) -->
+    <!-- Link Preview Profissional Refinado -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://fasercar.com/">
     <meta property="og:title" content="Fáser Car | Funilaria e Estética">
     <meta property="og:description" content="Referência em Funilaria, Pintura e Estética com Martelinho de Ouro. Qualidade há mais de 30 anos.">
-    
-    <!-- A versão v=3 força o WhatsApp e Facebook a descarregarem a imagem novamente -->
-    <meta property="og:image" content="https://fasercar.com/preview-whatsapp.jpg?v=3">
-    <meta property="og:image:secure_url" content="https://fasercar.com/preview-whatsapp.jpg?v=3">
+    <meta property="og:image" content="https://fasercar.com/preview-whatsapp.jpg">
+    <meta property="og:image:secure_url" content="https://fasercar.com/preview-whatsapp.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo Fáser Car">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:title" content="Fáser Car | Funilaria e Estética">
     <meta property="twitter:description" content="Referência em Funilaria, Pintura e Estética com Martelinho de Ouro.">
-    <meta property="twitter:image" content="https://fasercar.com/preview-whatsapp.jpg?v=3">
+    <meta property="twitter:image" content="https://fasercar.com/preview-whatsapp.jpg">
 
-    <link rel="preload" as="image" href="carrossel/1.jpg">
     <!-- Favicon -->
     <link rel="icon" href="F.png" type="image/png">
+
+    <!-- Preload do primeiro slide do carrossel para LCP -->
+    <link rel="preload" as="image" href="carrossel/1.jpg">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts (Adicionado Orbitron como fallback desportivo para a fonte Senna) -->
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
     
     <script>
@@ -42,7 +42,6 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        // Define a Senna e coloca a Orbitron como segunda opção
                         senna: ['Senna', 'Orbitron', 'sans-serif'],
                     },
                     colors: {
@@ -66,10 +65,8 @@
         }
     </script>
     <style>
-        /* Chamada da Fonte Local Senna Bold */
         @font-face {
             font-family: 'Senna';
-            /* Deve colocar o ficheiro Senna-Bold.ttf na mesma pasta do index.html */
             src: url('Senna-Bold.woff2') format('woff2'),
                  url('Senna-Bold.ttf') format('truetype');
             font-weight: bold;
@@ -129,16 +126,28 @@
 </head>
 <body class="font-sans antialiased overflow-x-hidden">
 
+    <!-- Overlay de Aviso de Fechamento Temporário -->
+    <div id="aviso-overlay" class="fixed inset-0 z-[120] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="aviso-titulo">
+        <div class="relative max-w-2xl w-full flex flex-col items-center">
+            <h2 id="aviso-titulo" class="sr-only">Aviso de Fechamento Temporário</h2>
+
+            <!-- Botão X para fechar -->
+            <button id="fechar-aviso-btn" type="button" aria-label="Fechar aviso e continuar para o site" class="self-end mb-2 bg-zinc-900 hover:bg-primary text-white border border-zinc-700 hover:border-primary w-11 h-11 rounded-full flex items-center justify-center text-2xl font-bold shadow-xl transition focus:outline-none">
+                &times;
+            </button>
+
+            <!-- Flyer em PNG (troque aviso-fechamento.png pelo nome exato do seu arquivo) -->
+            <img src="aviso-fechamento.png" alt="Aviso de Fechamento Temporário - Fáser Car" class="max-h-[78vh] w-auto object-contain rounded-lg shadow-2xl border border-zinc-800">
+        </div>
+    </div>
+
     <!-- Cabeçalho (Header) FIXO -->
-    <!-- Breakpoint alterado para 2xl (1536px) para resolver o problema do Zoom de 200% em 4K -->
     <header class="fixed top-0 left-0 w-full z-50 bg-black/90 backdrop-blur-md border-b border-white/10 transition-all">
         <div class="px-6 py-4 flex justify-between items-center relative z-20 container mx-auto">
-            <!-- Logo Fixa -->
             <a href="#home" id="logo-link" class="flex items-center gap-2 h-14 md:ml-3">
                 <img src="F.png" alt="F Icon" class="h-12 object-contain drop-shadow-[0_0_8px_rgba(255,255,255,0.9)] brightness-125 contrast-125 saturate-150 transition-all">
             </a>
 
-            <!-- Navegação (Desktop) usando 2xl -->
             <nav class="hidden 2xl:flex gap-8 text-sm font-semibold text-white relative" id="desktop-nav">
                 <a href="#home" id="nav-sobre" class="nav-item hover:text-primary transition-all duration-500 opacity-0 pointer-events-none -translate-x-2">Sobre</a>
                 <a href="#servicos" class="nav-item hover:text-primary transition">Especialidades</a>
@@ -148,7 +157,6 @@
                 <div id="nav-indicator" class="absolute -bottom-[18px] h-[2px] bg-primary transition-all duration-300 opacity-0 pointer-events-none rounded-none" style="width: 0; left: 0;"></div>
             </nav>
 
-            <!-- Contato e Botão usando 2xl -->
             <div class="hidden 2xl:flex items-center gap-6">
                 <div class="flex items-center gap-4 border-r border-zinc-700 pr-6">
                     <div class="flex items-center gap-2 bg-zinc-900/50 px-3 py-1.5 rounded border border-zinc-800">
@@ -169,7 +177,6 @@
                 <a href="#localizacao" id="header-orcamento-btn" class="bg-primary text-white px-6 py-2.5 font-bold text-base hover:bg-primaryHover transition-all duration-500 rounded opacity-0 pointer-events-none translate-x-2 shadow-lg shadow-primary/20">Fazer Orçamento</a>
             </div>
             
-            <!-- Menu Hamburguer para Mobile e Telas com Zoom/Menores usando 2xl -->
             <div class="2xl:hidden flex items-center gap-5">
                 <a href="tel:+551934113939" class="text-white text-2xl hover:text-primary transition" title="Ligar Fixo"><i class="fa-solid fa-phone"></i></a>
                 <a href="https://wa.me/5519996159600" target="_blank" class="text-brandGreen text-3xl hover:text-green-400 transition" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
@@ -187,7 +194,7 @@
                 <span class="text-xs text-gray-400 uppercase">Contatos Rápidos</span>
                 <a href="tel:+551934113939" class="text-sm text-white py-1"><i class="fa-solid fa-phone text-primary mr-2"></i> Fixo: (19) 3411-3939</a>
                 <a href="https://wa.me/5519996159600" target="_blank" class="text-sm text-white py-1"><i class="fa-brands fa-whatsapp text-brandGreen mr-2"></i> Celular / Whats: (19) 99615-9600</a>
-                <a href="mailto:fasercar@hotmail.com" class="text-sm text-white py-1"><i class="fa-regular fa-envelope text-zinc-400 mr-2"></i> E-mail: fasercar@hotmail.com</a>
+                <a href="mailto:contato@fasercar.com" class="text-sm text-white py-1"><i class="fa-regular fa-envelope text-zinc-400 mr-2"></i> E-mail: contato@fasercar.com</a>
             </div>
         </nav>
     </header>
@@ -205,7 +212,6 @@
                 <img src="f%C3%A1ser-acento.png" alt="Fáser Car" class="w-full max-w-[380px] md:max-w-[533px] lg:max-w-[650px] object-contain mb-2 md:-mb-4 lg:-mb-8 drop-shadow-[0_0_20px_rgba(255,255,255,0.8)] brightness-125 contrast-125 saturate-150 relative z-20">
                 <h1 class="sr-only">Fáser Car</h1>
                 
-                <!-- Subtítulo atualizado: Fonte Senna adicionada, tamanho reduzido e espaçamento afinado -->
                 <h2 class="text-xl md:text-2xl lg:text-3xl font-senna uppercase leading-tight text-outline mb-6 relative z-10 pt-2 md:pt-4 max-w-2xl">Referência em Funilaria, Pintura e Estética com Martelinho de Ouro.</h2>
                 
                 <p class="text-gray-300 mb-12 text-base leading-loose max-w-xl">
@@ -231,7 +237,6 @@
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Serviço 1 -->
                 <div class="bg-darkCard border border-zinc-800 rounded-lg p-6 hover:border-primary transition duration-300">
                     <div class="w-14 h-14 bg-zinc-900 rounded-full flex items-center justify-center text-primary text-2xl mb-6">
                         <i class="fa-solid fa-car-burst"></i>
@@ -242,7 +247,6 @@
                     </p>
                 </div>
 
-                <!-- Serviço 2 -->
                 <div class="bg-darkCard border border-zinc-800 rounded-lg p-6 hover:border-primary transition duration-300">
                     <div class="w-14 h-14 bg-zinc-900 rounded-full flex items-center justify-center text-primary text-2xl mb-6">
                         <i class="fa-solid fa-hammer"></i>
@@ -253,7 +257,6 @@
                     </p>
                 </div>
 
-                <!-- Serviço 3 -->
                 <div class="bg-darkCard border border-zinc-800 rounded-lg p-6 hover:border-primary transition duration-300">
                     <div class="w-14 h-14 bg-zinc-900 rounded-full flex items-center justify-center text-primary text-2xl mb-6">
                         <i class="fa-solid fa-car-side"></i>
@@ -264,7 +267,6 @@
                     </p>
                 </div>
 
-                <!-- Serviço 4 -->
                 <div class="bg-darkCard border border-primary rounded-lg p-6 relative shadow-[0_0_15px_rgba(200,16,46,0.1)] flex flex-col">
                     <div class="absolute top-0 right-0 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-bl-lg rounded-tr-lg">PREMIUM</div>
                     <div class="w-14 h-14 bg-primary/20 rounded-full flex items-center justify-center text-primary text-2xl mb-6">
@@ -279,7 +281,6 @@
                     </p>
                 </div>
 
-                <!-- Serviço 5 -->
                 <div class="bg-darkCard border border-zinc-800 rounded-lg p-6 hover:border-primary transition duration-300">
                     <div class="w-14 h-14 bg-zinc-900 rounded-full flex items-center justify-center text-primary text-2xl mb-6">
                         <i class="fa-solid fa-soap"></i>
@@ -290,7 +291,6 @@
                     </p>
                 </div>
 
-                <!-- Serviço 6 -->
                 <div class="bg-darkCard border border-zinc-800 rounded-lg p-6 hover:border-primary transition duration-300">
                     <div class="w-14 h-14 bg-zinc-900 rounded-full flex items-center justify-center text-primary text-2xl mb-6">
                         <i class="fa-solid fa-spray-can-sparkles"></i>
@@ -356,7 +356,6 @@
             </div>
             
             <div class="relative max-w-9xl mx-auto px-0 md:px-12">
-                
                 <button id="prev-review" class="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white hover:bg-gray-200 text-black shadow-lg w-12 h-12 rounded-full items-center justify-center transition border border-gray-300">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
@@ -365,7 +364,6 @@
                 </button>
 
                 <div id="reviews-track" class="flex gap-6 overflow-x-auto snap-x snap-proximity scroll-smooth hide-scrollbar py-6 px-4 scroll-pl-4 [scrollbar-width:none] [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch] overscroll-x-contain">
-                    
                     <div class="w-[88%] sm:w-[80%] md:w-[350px] shrink-0 snap-center border border-zinc-800 p-6 bg-white rounded-xl text-gray-800 shadow-lg flex flex-col justify-between will-change-transform">
                         <div>
                             <div class="flex gap-4 items-center mb-4">
@@ -545,7 +543,6 @@
                             <p class="text-xs text-gray-700 leading-relaxed italic">"A melhor oficina de Martelinho de ouro e Funilaria da região metropolitana de Piracicaba ❤️1"</p>
                         </div>
                     </div>
-
                 </div>
             </div>
 
@@ -594,7 +591,7 @@
                                 </div>
                                 <div class="flex items-center gap-3 text-textGray text-sm font-medium mt-4">
                                     <i class="fa-regular fa-envelope text-zinc-400 text-xl"></i>
-                                    <a href="mailto:fasercar@hotmail.com" class="hover:text-white transition">fasercar@hotmail.com</a>
+                                    <a href="mailto:contato@fasercar.com" class="hover:text-white transition">contato@fasercar.com</a>
                                 </div>
                             </div>
                             
@@ -646,7 +643,7 @@
                     <a href="https://wa.me/5519996159600" target="_blank" class="text-[#25D366]/80 hover:text-[#25D366] hover:drop-shadow-[0_0_8px_rgba(37,211,102,0.5)] transition-all transform hover:scale-110"><i class="fa-brands fa-whatsapp text-4xl"></i></a>
                     <a href="https://www.instagram.com/fasercarpiracicaba/" target="_blank" class="text-[#E1306C]/80 hover:text-[#E1306C] hover:drop-shadow-[0_0_8px_rgba(225,48,108,0.5)] transition-all duration-300 transform hover:scale-110"><i class="fa-brands fa-instagram text-4xl"></i></a>
                     <a href="https://www.facebook.com/FASERCARPIRACICABA/" target="_blank" class="text-[#1877F2]/80 hover:text-[#1877F2] hover:drop-shadow-[0_0_8px_rgba(24,119,242,0.5)] transition-all duration-300 transform hover:scale-110"><i class="fa-brands fa-facebook text-4xl"></i></a>
-                    <a href="https://www.tiktok.com/@fasercarpiracicaba" target="_blank" class="text-zinc-300 hover:text-white transition-all duration-300 transform hover:scale-110"><i class="fa-brands fa-tiktok text-4xl"></i></a>
+                    <a href="https://www.facebook.com/FASERCARPIRACICABA/" target="_blank" class="text-zinc-300 hover:text-white transition-all duration-300 transform hover:scale-110"><i class="fa-brands fa-tiktok text-4xl"></i></a>
                 </div>
             </div>
         </div>
@@ -682,6 +679,34 @@
     <!-- Scripts -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // OVERLAY DE FECHAMENTO TEMPORÁRIO
+            const avisoOverlay = document.getElementById('aviso-overlay');
+            const fecharAvisoBtn = document.getElementById('fechar-aviso-btn');
+
+            if (avisoOverlay && fecharAvisoBtn) {
+                document.body.classList.add('overflow-hidden');
+
+                const fecharAviso = () => {
+                    avisoOverlay.classList.add('opacity-0');
+                    document.body.classList.remove('overflow-hidden');
+                    setTimeout(() => {
+                        avisoOverlay.classList.add('hidden');
+                    }, 300);
+                };
+
+                fecharAvisoBtn.addEventListener('click', fecharAviso);
+
+                avisoOverlay.addEventListener('click', (e) => {
+                    if (e.target === avisoOverlay) fecharAviso();
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && !avisoOverlay.classList.contains('hidden')) {
+                        fecharAviso();
+                    }
+                });
+            }
+
             // MENU MOBILE
             const btn = document.getElementById('mobile-menu-btn');
             const menu = document.getElementById('mobile-menu');
@@ -693,7 +718,7 @@
 
             // CARROSSEL DE FUNDO
             const bgContainer = document.getElementById('hero-bg-container');
-            const heroImages = ['carrossel/1.jpg', 'carrossel/2.jpg', 'carrossel/3.jpg', 'carrossel/4.jpg', 'carrossel/5.jpg', 'carrossel/6.jpg'];
+            const heroImages = ['carrossel/1.jpg', 'carrossel/2.jpg', 'carrossel/3.jpg', 'carrossel/4.jpg'];
             heroImages.forEach((imgUrl, index) => {
                 const div = document.createElement('div');
                 div.className = `carousel-slide ${index === 0 ? 'active' : ''}`;
