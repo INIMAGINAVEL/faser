@@ -122,12 +122,20 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+        .aviso-flyer {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            max-height: calc(100vh - 6rem);
+            max-height: calc(100dvh - 6rem);
+            object-fit: contain;
+        }
     </style>
 </head>
 <body class="font-sans antialiased overflow-x-hidden">
 
     <!-- Overlay de Aviso de Fechamento Temporário -->
-    <div id="aviso-overlay" class="fixed inset-0 z-[120] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="aviso-titulo">
+    <div id="aviso-overlay" class="fixed inset-0 z-[120] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="aviso-titulo">
         <div class="relative max-w-2xl w-full flex flex-col items-center">
             <h2 id="aviso-titulo" class="sr-only">Aviso de Fechamento Temporário</h2>
 
@@ -136,8 +144,8 @@
                 &times;
             </button>
 
-            <!-- Flyer em PNG (troque aviso-fechamento.png pelo nome exato do seu arquivo) -->
-            <img src="aviso-fechamento.png" alt="Aviso de Fechamento Temporário - Fáser Car" class="max-h-[78vh] w-auto object-contain rounded-lg shadow-2xl border border-zinc-800">
+            <!-- Substitua este arquivo pela próxima promoção ou aviso -->
+            <img id="aviso-imagem" src="Aviso.png" alt="Aviso da Fáser Car" class="aviso-flyer rounded-lg shadow-2xl border border-zinc-800">
         </div>
     </div>
 
@@ -682,9 +690,20 @@
             // OVERLAY DE FECHAMENTO TEMPORÁRIO
             const avisoOverlay = document.getElementById('aviso-overlay');
             const fecharAvisoBtn = document.getElementById('fechar-aviso-btn');
+            const avisoImagem = document.getElementById('aviso-imagem');
 
-            if (avisoOverlay && fecharAvisoBtn) {
-                document.body.classList.add('overflow-hidden');
+            if (avisoOverlay && fecharAvisoBtn && avisoImagem) {
+                const exibirAviso = () => {
+                    if (avisoImagem.naturalWidth === 0) return;
+                    document.body.classList.add('overflow-hidden');
+                    avisoOverlay.classList.remove('hidden');
+                };
+
+                if (avisoImagem.complete) {
+                    exibirAviso();
+                } else {
+                    avisoImagem.addEventListener('load', exibirAviso, { once: true });
+                }
 
                 const fecharAviso = () => {
                     avisoOverlay.classList.add('opacity-0');
